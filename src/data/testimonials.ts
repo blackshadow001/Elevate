@@ -1,44 +1,34 @@
-import { Testimonial } from "@/types";
+export interface IllustrativeLearningStory {
+  id: string;
+  subject: string;
+  role: string;
+  content: string;
+}
 
-export const mockTestimonials: Testimonial[] = [
+// Examples for the homepage, not reviews submitted by Elevate learners.
+export const illustrativeLearningStories: IllustrativeLearningStory[] = [
   {
-    id: "test-1",
-    name: "Arjun Kumar",
-    role: "Full Stack Developer",
-    company: "Razorpay",
-    avatar: "/images/first-version/photo-1539571696357-5a69c17a67c6.jpg",
-    rating: 5,
-    content: "Learning here completely changed how I approach development. The projects are realistic and gave me the exact confidence I needed to crack product company interviews.",
-    courseTaken: "Full Stack Web Development",
+    id: "full-stack",
+    subject: "Full stack development",
+    role: "Aspiring developer",
+    content: "Build realistic projects, explain your decisions, and feel more prepared to discuss your work in interviews.",
   },
   {
-    id: "test-2",
-    name: "Meera Krishnan",
-    role: "Data Analyst",
-    company: "Swiggy",
-    avatar: "/images/first-version/photo-1534528741775-53994a69daeb.jpg",
-    rating: 5,
-    content: "The Python and Data Science path gave me hands-on projects rather than just theoretical equations. Being able to explain my portfolio during interviews was a game changer.",
-    courseTaken: "Python Masterclass: Data Science",
+    id: "data-science",
+    subject: "Python & data science",
+    role: "Aspiring data analyst",
+    content: "Move beyond theory with practical Python and data projects you can add to a portfolio.",
   },
   {
-    id: "test-3",
-    name: "Rohan Varma",
-    role: "Product Designer",
-    company: "Cred",
-    avatar: "/images/first-version/photo-1507003211169-0a1dd7228f2d.jpg",
-    rating: 5,
-    content: "The Figma auto-layout and design systems lessons are identical to what modern enterprise tech teams actually do every day. Truly world-class instruction.",
-    courseTaken: "Modern UI/UX Design Systems",
+    id: "design",
+    subject: "UI/UX design",
+    role: "Aspiring product designer",
+    content: "Practice Figma auto layout and design systems through examples inspired by everyday product work.",
   },
   {
-    id: "test-4",
-    name: "Siddharth Sen",
-    role: "Cloud Engineer",
-    company: "Infosys",
-    avatar: "/images/first-version/photo-1500648767791-00dcc994a43e.jpg",
-    rating: 5,
-    content: "Docker and Kubernetes felt terrifying until I took this course. The explanations are crystal clear, step-by-step, with zero fluff.",
-    courseTaken: "Cloud & DevOps Engineering",
+    id: "cloud",
+    subject: "Cloud & DevOps",
+    role: "Aspiring cloud engineer",
+    content: "Take Docker and Kubernetes one step at a time, with clear explanations and hands-on exercises.",
   },
 ];

@@ -6,6 +6,8 @@ import { CareerPaths } from "@/components/home/CareerPaths";
 import { Categories } from "@/components/home/Categories";
 import { PopularCourses } from "@/components/home/PopularCourses";
 import { CTA } from "@/components/home/CTA";
+import { Testimonials } from "@/components/home/Testimonials";
+import { PartnerEcosystem } from "@/components/home/PartnerEcosystem";
 import { courseService } from "@/services/courseService";
 import { listCatalogCategories } from "@/server/catalogCategories";
 import type { Metadata } from "next";
@@ -150,6 +152,8 @@ export default async function HomePage() {
         <Categories courses={courses} categories={categories} />
         <PopularCourses courses={courses} />
         <CareerPaths courses={courses} />
+        <Testimonials />
+        <PartnerEcosystem />
         <CTA />
       </main>
       <Footer />
