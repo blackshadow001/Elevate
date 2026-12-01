@@ -1,4 +1,4 @@
-// Short, original first steps for the six built-in paths. Existing step IDs stay stable.
+// Tailored first steps for the six built-in paths. Existing step IDs stay stable.
 const lesson = (title, body, kind = 'reading', expected = '', practice = null, block = 'first_idea', choices = []) =>
   ({ title, body, kind, expected: block === 'first_build' ? practice.code : expected, practice: { ...(practice || {}), ...(choices.length ? { choices } : {}) }, block });
 
@@ -14,6 +14,7 @@ export const beginnerIntroductions = {
     lesson('A tiny request and response', 'Imagine a learner clicks “Save goal.” Tap the two lines in order to show a request going out and a response coming back.', 'fill_blank', '', { code: 'Browser → POST /goals → Server\nBrowser ← { "saved": true } ← Server', tokens: ['Browser → POST /goals → Server', '\nBrowser ← { "saved": true } ← Server'], run: 'Tap the outgoing request, then the incoming response.', expect: 'The browser sends the request; the server returns a response.' }, 'first_build'),
     lesson('Who sends the request?', 'A learner clicks a button. Which part sends the request?', 'fill_blank', 'browser', null, 'first_check', ['browser', 'server', 'database']),
     lesson('Read the reply', 'A server returns { "saved": true }. Which value tells the screen the action succeeded?', 'fill_blank', 'true', { code: '{ "saved": true }', run: 'Look at the value after saved.', expect: 'The value is true.' }, 'first_check', ['true', 'false', 'saved']),
+    lesson('Spot where data lives long term', 'When a user refreshes the page or the server restarts, memory is wiped. Which layer keeps saved records permanently?', 'fill_blank', 'database', null, 'first_check', ['database', 'browser memory', 'CSS file']),
   ],
   'python-basics': [
     lesson('Welcome: tell a computer one small thing', 'Python is a language for giving a computer instructions. You will start by displaying a message, then store values and make decisions. You do not need to know programming words before this first step.'),
@@ -25,7 +26,6 @@ export const beginnerIntroductions = {
     lesson('Welcome: turn numbers into an answer', 'A chart helps someone compare values. Before drawing one, ask a small question about the data. You will start with just two numbers, then learn how to clean larger datasets.'),
     lesson('Read a tiny table', 'A chart begins with data. Tap the heading and the two rows to build a tiny table, then compare the numbers.', 'fill_blank', '', { code: 'Day       Notebooks sold\nMonday    3\nTuesday   5', tokens: ['Day       Notebooks sold', '\nMonday    3', '\nTuesday   5'], run: 'Tap the heading first, then Monday and Tuesday.', expect: 'Tuesday has the larger count: 5.' }, 'first_build'),
     lesson('Make the comparison', 'Which day sold more notebooks?', 'fill_blank', 'Tuesday', null, 'first_check', ['Tuesday', 'Monday', 'The same']),
-    lesson('Name what we measure', 'In this table, the day identifies a group and the number counts what?', 'fill_blank', 'notebooks', null, 'first_check', ['notebooks', 'days', 'shops']),
   ],
   'git-basics': [
     lesson('Welcome: save the history of your work', 'Git helps you keep checkpoints of a project on your computer. You can see what changed and return to an earlier checkpoint. GitHub is an online place to share a Git project; you do not need it for your first exercise.'),

@@ -53,12 +53,12 @@ const PATH_VISUALS: Record<
     tag: "Core Programming",
     accent: "bg-sky-50 text-sky-700 border-sky-200/70",
   },
-  "basics-of-git": {
+  "git-basics": {
     Icon: GitBranch,
     tag: "Version Control",
     accent: "bg-rose-50 text-rose-700 border-rose-200/70",
   },
-  "relational-database-basics": {
+  "relational-databases": {
     Icon: Database,
     tag: "SQL & Schemas",
     accent: "bg-amber-50 text-amber-800 border-amber-200/70",

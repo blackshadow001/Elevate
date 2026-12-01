@@ -147,7 +147,9 @@ export function GuidedAssessmentPanel({
               Final project & certificate
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#64748B]">
-              Complete every module, submit a working capstone for human review, and pass the 12-question assessment to earn your Elevate certificate.
+              {exam
+                ? `Complete every module, submit a working capstone for human review, and pass the ${exam.total}-question assessment to earn your Elevate certificate.`
+                : "Complete every module, submit a working capstone for human review, and pass the cumulative assessment to earn your Elevate certificate."}
             </p>
           </div>
         </div>
@@ -270,7 +272,9 @@ export function GuidedAssessmentPanel({
             </h3>
           </div>
           <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
-            Answer 12 short questions covering all path chapters. Score at least 10/12 to pass (up to 5 attempts per day).
+            {exam
+              ? `Answer ${exam.total} short questions covering all path chapters. Score at least ${exam.passingScore}/${exam.total} to pass (up to 5 attempts per day).`
+              : "Answer short questions covering all path chapters. Score at least 80% to pass (up to 5 attempts per day)."}
           </p>
 
           {assessment?.exam && (

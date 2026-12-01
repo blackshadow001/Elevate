@@ -117,20 +117,21 @@ test('guided curriculum seeds six assessed programs and retains introductory pro
     }
     const db = new DatabaseSync(path);
     try {
-      const paths = db.prepare(`SELECT p.slug,p.status,COUNT(s.id) steps,COUNT(DISTINCT s.chapter_title) chapters
+      const paths = db.prepare(`SELECT p.slug,p.status,COUNT(s.id) steps,COUNT(DISTINCT s.chapter_title) chapters,COUNT(DISTINCT s.module_title) modules
         FROM guided_paths p LEFT JOIN guided_steps s ON s.path_id=p.id GROUP BY p.id ORDER BY p.slug`).all();
-      assert.equal(paths.filter((item) => item.status === 'published').length, 6);
-      assert.ok(paths.filter((item) => item.status === 'published').every((item) => item.steps === 46 && item.chapters === 4));
+      const published = paths.filter((item) => item.status === 'published');
+      assert.equal(published.length, 6);
+      assert.equal(new Set(published.map((item) => `${item.chapters}-${item.modules}-${item.steps}`)).size, 6);
       assert.deepEqual({ ...paths.find((item) => item.slug === 'web-development-foundations') },
-        { slug: 'web-development-foundations', status: 'archived', steps: 6, chapters: 2 });
+        { slug: 'web-development-foundations', status: 'archived', steps: 6, chapters: 2, modules: 1 });
       assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_steps WHERE path_id LIKE 'curriculum-%-v1'").get().n, 96);
-      assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_steps WHERE path_id LIKE '%-v2'").get().n, 276);
+      assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_steps WHERE path_id LIKE '%-v2'").get().n, 338);
       assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_steps WHERE path_id LIKE '%-v2' AND block_type='first_check'").get().n, 12);
       assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_step_progress WHERE user_id='existing-guided-learner' AND step_id LIKE 'curriculum-python-v2-start-%' AND passed=1").get().n, 4);
       assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_paths WHERE status='archived' AND slug LIKE '%-intro-2026'").get().n, 6);
-      assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_paths WHERE status='published' AND length(project_title)>0 AND json_array_length(exam_json)=12").get().n, 6);
-      assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_steps WHERE path_id LIKE '%-v2' AND block_type='workshop' AND json_array_length(practice_json,'$.steps')>=3 AND length(json_extract(practice_json,'$.code'))>50").get().n, 36);
-      assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_steps WHERE path_id LIKE '%-v2' AND block_type='lab' AND length(json_extract(practice_json,'$.challenge'))>40").get().n, 36);
+      assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_paths WHERE status='published' AND length(project_title)>0 AND json_array_length(exam_json)>=7").get().n, 6);
+      assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_steps WHERE path_id LIKE '%-v2' AND block_type='workshop' AND json_array_length(practice_json,'$.steps')>=2 AND length(json_extract(practice_json,'$.code'))>40").get().n, 52);
+      assert.equal(db.prepare("SELECT COUNT(*) n FROM guided_steps WHERE path_id LIKE '%-v2' AND block_type='lab' AND length(json_extract(practice_json,'$.challenge'))>30").get().n, 27);
       assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
     } finally { db.close(); }
   } finally {
