@@ -86,7 +86,7 @@ test('assessment certificate requires finished coursework, a passed exam and hum
   const emptyBoard = await call('/api/learning-paths/leaderboard');
   assert.equal(emptyBoard.status, 200);
   assert.equal(emptyBoard.body.data.totalLearners, 0);
-  assert.equal((await call('/api/learning-paths/leaderboard', { cookie: learnerCookie })).body.data.showName, false);
+  assert.equal((await call('/api/learning-paths/leaderboard', { cookie: learnerCookie })).body.data.showName, true);
   assert.equal((await call(`/api/learning-paths/${slug}/exam`, { cookie: learnerCookie })).status, 409);
   assert.equal((await call(`/api/learning-paths/${slug}/project`, { method: 'POST', cookie: learnerCookie,
     body: { projectUrl: 'https://example.org/project', repositoryUrl: 'https://example.org/repo', notes: 'A'.repeat(100) } })).status, 409);
@@ -101,7 +101,20 @@ test('assessment certificate requires finished coursework, a passed exam and hum
   assert.equal(board.status, 200);
   assert.equal(board.body.data.entries[0].steps, 46);
   assert.equal(board.body.data.entries[0].name, 'Guided Learner');
+  const publicBoard = await call('/api/learning-paths/leaderboard?path=python-basics');
+  assert.equal(publicBoard.body.data.entries[0].name, 'Guided Learner');
+  assert.equal(publicBoard.body.data.entries[0].userId, learnerId);
+  const publicProfile = await call(`/api/learning-paths/leaderboard/${learnerId}`);
+  assert.equal(publicProfile.status, 200);
+  assert.equal(publicProfile.body.data.learner.name, 'Guided Learner');
+  assert.ok(publicProfile.body.data.streak.totalActiveDays >= 1);
+  assert.ok(publicProfile.body.data.streak.currentStreakDays >= 1);
+  assert.ok(Array.isArray(publicProfile.body.data.enrolledCourses));
+  assert.ok(Array.isArray(publicProfile.body.data.certifications));
+  const optedOut = await call('/api/learning-paths/leaderboard', { method: 'PUT', cookie: learnerCookie, body: { showName: false } });
+  assert.equal(optedOut.status, 200);
   assert.equal((await call('/api/learning-paths/leaderboard?path=python-basics')).body.data.entries[0].name, 'Learner 1');
+  assert.equal((await call(`/api/learning-paths/leaderboard/${learnerId}`)).status, 403);
   const optedIn = await call('/api/learning-paths/leaderboard', { method: 'PUT', cookie: learnerCookie, body: { showName: true } });
   assert.equal(optedIn.status, 200);
   assert.equal((await call('/api/learning-paths/leaderboard')).body.data.entries[0].name, 'Guided Learner');
