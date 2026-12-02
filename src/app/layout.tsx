@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     template: "%s — Elevate",
   },
   applicationName: brand.name,
+  appleWebApp: { capable: true, title: brand.name, statusBarStyle: "default" },
   description: "Elevate is an online learning platform offering courses, live learning, and career paths in AI, technology, and business. Learn from experts and elevate your future.",
   keywords: [
     "Elevate",

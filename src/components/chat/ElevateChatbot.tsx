@@ -519,7 +519,7 @@ export function ElevateChatbot() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
+    <div className="elevate-chatbot-shell fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
       {/* Interactive Assistant Panel */}
       {isOpen && (
         <section

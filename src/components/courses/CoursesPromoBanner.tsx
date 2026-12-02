@@ -257,7 +257,7 @@ export function CoursesPromoBanner({
                     <span>Start Practicing Free</span>
                   </Link>
                   <Link
-                    href="/practice/codearena"
+                    href="/practice/daily-challenge"
                     className="text-xs sm:text-sm font-bold text-slate-200 hover:text-[#FF8A5B]"
                   >
                     Try Daily Challenge →

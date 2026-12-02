@@ -14,6 +14,10 @@ import {
   Layers,
   Terminal,
   Trophy,
+  Smartphone,
+  Workflow,
+  Server,
+  BrainCircuit,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -62,6 +66,26 @@ const PATH_VISUALS: Record<
     Icon: Database,
     tag: "SQL & Schemas",
     accent: "bg-amber-50 text-amber-800 border-amber-200/70",
+  },
+  "app-development": {
+    Icon: Smartphone,
+    tag: "Mobile Apps",
+    accent: "bg-purple-50 text-purple-700 border-purple-200/70",
+  },
+  "software-development": {
+    Icon: Workflow,
+    tag: "Build & Ship",
+    accent: "bg-teal-50 text-teal-700 border-teal-200/70",
+  },
+  "backend-and-api": {
+    Icon: Server,
+    tag: "Services & APIs",
+    accent: "bg-blue-50 text-blue-700 border-blue-200/70",
+  },
+  "machine-learning-with-python": {
+    Icon: BrainCircuit,
+    tag: "Python & ML",
+    accent: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200/70",
   },
 };
 

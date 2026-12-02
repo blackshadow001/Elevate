@@ -135,10 +135,7 @@ export default function PracticeHubPage() {
                     <Flame className="w-6 h-6 fill-current text-orange-400" />
                   </div>
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">
-                    Daily Streak
-                  </span>
-                  <span className="text-xs font-bold text-slate-400">
-                    Day 1 Streak
+                    Today&apos;s problem
                   </span>
                 </div>
 
@@ -150,10 +147,10 @@ export default function PracticeHubPage() {
                   </Reveal>
                   <Reveal direction="up" delay={0.06}>
                     <p className="text-xs sm:text-sm text-orange-300 font-semibold mt-1">
-                      Earn 50 XP &amp; Practice Badges
+                      A new coding problem each day
                     </p>
                     <p className="text-sm text-slate-300 leading-relaxed mt-2.5">
-                      Keep your problem-solving momentum sharp every day. Solve today’s curated challenge in CodeKata or SQLKata.
+                      Read the problem, write your solution, and run the test cases in the Daily Challenge.
                     </p>
                   </Reveal>
                 </div>
@@ -161,7 +158,7 @@ export default function PracticeHubPage() {
 
               <div className="flex flex-wrap items-center gap-3 shrink-0 lg:pl-6 lg:border-l lg:border-slate-700/60">
                 <Link
-                  href="/practice/codekata"
+                  href="/practice/daily-challenge"
                   className="btn-elevate-primary group inline-flex items-center gap-2 rounded-xl bg-[#FF6B35] px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#E85D2A]"
                 >
                   <Play className="w-4 h-4 fill-current transition-transform duration-200 group-hover:scale-110 motion-reduce:transform-none" aria-hidden="true" />

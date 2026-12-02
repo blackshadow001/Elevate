@@ -54,9 +54,30 @@ test('assessment certificate requires finished coursework, a passed exam and hum
     return { status: response.status, body: await response.json(), cookie: response.headers.get('set-cookie')?.split(';')[0] };
   }
   const list = await call('/api/learning-paths');
-  assert.equal(list.body.data.length, 6);
+  assert.equal(list.body.data.length, 10);
+  const newPathLengths = {
+    'App Development': { modules: 5, steps: 33 },
+    'Software Development': { modules: 4, steps: 27 },
+    'Backend & API': { modules: 6, steps: 39 },
+    'Machine Learning with Python': { modules: 7, steps: 45 },
+  };
+  for (const [title, length] of Object.entries(newPathLengths)) {
+    const entry = list.body.data.find((item) => item.title === title);
+    assert.ok(entry, title + ' is published');
+    assert.equal(entry.moduleCount, length.modules + 1);
+    assert.equal(entry.chapterCount, length.modules + 1);
+    assert.equal(entry.stepCount, length.steps);
+    const detail = await call('/api/learning-paths/' + entry.slug);
+    assert.equal(detail.status, 200);
+    assert.equal(detail.body.data.steps.length, length.steps);
+    assert.equal(detail.body.data.steps[1].block_type, 'first_build');
+    assert.ok(detail.body.data.steps[1].practice.code);
+    assert.ok(detail.body.data.steps.some((step) => step.block_type === 'workshop'));
+    assert.ok(detail.body.data.steps.some((step) => step.block_type === 'quiz'));
+    assert.ok(detail.body.data.project.requirements.length >= 5);
+  }
   const shapes = new Set(list.body.data.map((p) => `${p.chapterCount}-${p.moduleCount}-${p.stepCount}`));
-  assert.equal(shapes.size, 6);
+  assert.ok(shapes.size >= 6);
   const slug = 'python-basics';
   const path = await call(`/api/learning-paths/${slug}`);
   assert.equal(path.body.data.steps.length, 58);

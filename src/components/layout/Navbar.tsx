@@ -26,6 +26,8 @@ import {
   BadgeCheck
 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { MobileBreadcrumbs } from "@/components/layout/MobileBreadcrumbs";
+import { MobileAppNavigation } from "@/components/layout/MobileAppNavigation";
 import { useWishlist } from "@/context/WishlistContext";
 import { useAuth } from "@/context/AuthContext";
 import { CATALOG_CATEGORIES } from "@/lib/catalogTaxonomy";
@@ -101,6 +103,7 @@ export function Navbar() {
   };
 
   return (
+    <>
     <header onKeyDown={(event) => {
       if (event.key === "Escape") {
         setExploreOpen(false);
@@ -110,13 +113,14 @@ export function Navbar() {
         setSearchOpen(false);
       }
     }} className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E7EB] transition-all">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 2xl:max-w-[1600px]">
-        {/* Left: Brand Logo & Links */}
-        <div className="flex items-center gap-8">
+      <div className={`mx-auto flex h-15 max-w-7xl items-center justify-between gap-4 px-4 sm:h-18 sm:px-6 lg:px-8 2xl:max-w-[1600px] ${isAuthenticated ? "2xl:grid 2xl:grid-cols-[1fr_auto_1fr]" : "xl:grid xl:grid-cols-[1fr_auto_1fr]"}`}>
+        {/* Left: Brand Logo */}
+        <div className="flex shrink-0 items-center justify-self-start">
           <Logo />
+        </div>
 
-          {/* Desktop Navigation */}
-          <nav className={`${isAuthenticated ? "hidden 2xl:flex" : "hidden xl:flex"} items-center gap-4 text-sm font-medium text-[#172033] 2xl:gap-6 2xl:text-[15px]`}>
+        {/* Center: Desktop Navigation */}
+        <nav className={`${isAuthenticated ? "hidden 2xl:flex" : "hidden xl:flex"} items-center justify-self-center gap-4 text-sm font-medium text-[#172033] 2xl:gap-6 2xl:text-[15px]`}>
             <Link
               href="/courses"
               onMouseEnter={() => {
@@ -285,16 +289,6 @@ export function Navbar() {
                 </div>
               )}
             </div>
-
-            <Link
-              href="/learning-paths"
-              onMouseEnter={() => { setPracticeOpen(false); setExploreOpen(false); }}
-              aria-current={pathname.startsWith("/learning-paths") ? "page" : undefined}
-              className={`hidden py-1 text-sm font-semibold transition-colors hover:text-[#FF6B35] xl:inline-flex ${pathname.startsWith("/learning-paths") ? "text-[#FF6B35]" : "text-[#172033]"}`}
-            >
-              Learning Paths
-            </Link>
-
             <Link
               href="/career-paths"
               onMouseEnter={() => {
@@ -358,7 +352,7 @@ export function Navbar() {
               {exploreOpen && (
                 <div
                   onMouseDown={(e) => e.preventDefault()}
-                  className="absolute top-full -left-20 sm:left-0 mt-2 w-[620px] bg-white rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden z-50 flex animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 divide-x divide-[#E5E7EB] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3 before:content-['']"
+                  className="absolute top-full right-0 mt-2 w-[620px] bg-white rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden z-50 flex animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 divide-x divide-[#E5E7EB] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3 before:content-['']"
                 >
                   {/* Left Column: Categories and Goals (w-60) */}
                   <div className="w-60 bg-white py-3 overflow-y-auto max-h-[500px]">
@@ -486,11 +480,10 @@ export function Navbar() {
                 </div>
               )}
             </div>
-          </nav>
-        </div>
+        </nav>
 
         {/* Right: Auth, Wishlist & Dashboard Links */}
-        <div className="ml-auto flex items-center gap-2 lg:gap-3.5">
+        <div className="flex items-center justify-self-end gap-2 lg:gap-3.5">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -665,6 +658,8 @@ export function Navbar() {
         </div>
       </div>
 
+      <MobileBreadcrumbs />
+
       {searchOpen && (
         <div role="dialog" aria-modal="true" aria-label="Search courses" className="fixed inset-0 z-[60] min-h-screen bg-[#172033]/35 px-4 pt-20 backdrop-blur-[2px]" onMouseDown={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>
           <form onSubmit={handleSearchSubmit} className="mx-auto flex w-full max-w-2xl items-center gap-2 rounded-2xl border border-[#E5E7EB] bg-white p-2 shadow-[0_20px_60px_rgba(23,32,51,0.22)]">
@@ -686,7 +681,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className={`${isAuthenticated ? "2xl:hidden" : "xl:hidden"} space-y-4 border-b border-[#E5E7EB] bg-white px-5 py-6 shadow-xl animate-in slide-in-from-top duration-200`}>
+        <div className={`${isAuthenticated ? "2xl:hidden" : "xl:hidden"} max-h-[calc(100dvh-8rem)] space-y-4 overflow-y-auto overscroll-contain border-b border-[#E5E7EB] bg-white px-5 py-6 shadow-xl animate-in slide-in-from-top duration-200`}>
           <div className="flex flex-col space-y-3 pt-2 font-medium text-[#172033]">
             <button type="button" onClick={() => setExploreOpen(!exploreOpen)} aria-expanded={exploreOpen} className="py-2 text-left border-b border-[#F7F8FA] flex justify-between items-center">
               <span>Explore Goals & Categories</span> <ChevronDown className={`w-4 h-4 transition-transform ${exploreOpen ? "rotate-180" : ""}`} />
@@ -722,9 +717,6 @@ export function Navbar() {
               className="py-2 hover:text-[#FF6B35] border-b border-[#F7F8FA]"
             >
               Browse All Courses
-            </Link>
-            <Link href="/learning-paths" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 border-b border-[#F7F8FA] py-2 font-semibold text-[#D65B28]">
-              <BookOpen className="h-4 w-4" /> Guided Learning Paths
             </Link>
 
             {/* Practice Mobile Drawer */}
@@ -798,6 +790,17 @@ export function Navbar() {
                   </div>
                 </Link>
                 <Link
+                  href="/learning-paths"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 py-1 text-xs font-semibold text-[#D65B28] hover:text-[#FF6B35]"
+                >
+                  <BookOpen className="w-4 h-4 text-[#FF6B35]" />
+                  <div>
+                    <div>Guided Learning Paths</div>
+                    <div className="text-[10px] text-[#64748B] font-normal">Structured step-by-step roadmaps</div>
+                  </div>
+                </Link>
+                <Link
                   href="/practice"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block pt-1.5 text-[11px] font-bold text-[#FF6B35]"
@@ -859,5 +862,7 @@ export function Navbar() {
         </div>
       )}
     </header>
+    <MobileAppNavigation pathname={pathname} isAuthenticated={isAuthenticated} onNavigate={() => setMobileMenuOpen(false)} />
+    </>
   );
 }

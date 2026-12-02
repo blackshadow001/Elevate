@@ -6,6 +6,12 @@ import { comprehensiveCurriculum } from '../src/data/comprehensiveCurriculum.mjs
 import { instructionPrograms } from '../src/data/instructionPrograms.mjs';
 import { beginnerIntroductions } from '../src/data/beginnerIntroductions.mjs';
 import { guidedQuizChoices } from '../src/data/guidedQuizChoices.mjs';
+import {
+  additionalCurriculum,
+  additionalInstructionPrograms,
+  additionalBeginnerIntroductions,
+  additionalQuizChoices,
+} from '../src/data/additionalGuidedPaths.mjs';
 
 const deployment = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
 const raw = process.env.DATABASE_URL || (deployment ? '' : 'file:./data/learnly.sqlite');
@@ -97,14 +103,14 @@ try {
     FROM guided_step_progress progress JOIN guided_steps original ON original.id=progress.step_id
     WHERE original.path_id=? AND original.position>0 AND progress.passed=1`);
 
-  for (const path of comprehensiveCurriculum) {
-    const programs = instructionPrograms[path.slug];
+  for (const path of [...comprehensiveCurriculum, ...additionalCurriculum]) {
+    const programs = instructionPrograms[path.slug] || additionalInstructionPrograms[path.slug];
     if (!programs || programs.length !== path.modules.length)
       throw new Error(`Missing practice programs for ${path.slug}`);
-    const firstSteps = beginnerIntroductions[path.slug];
+    const firstSteps = beginnerIntroductions[path.slug] || additionalBeginnerIntroductions[path.slug];
     if (!firstSteps || firstSteps.length < 2)
       throw new Error(`Missing beginner introduction for ${path.slug}`);
-    const quizSets = guidedQuizChoices[path.slug];
+    const quizSets = guidedQuizChoices[path.slug] || additionalQuizChoices[path.slug];
     if (!quizSets || quizSets.length !== path.modules.length)
       throw new Error(`Missing knowledge checks for ${path.slug}`);
 
