@@ -97,6 +97,33 @@ test('my learning lists and archived courses use the learner account', async ({ 
   await expect(library.getByText('No archived courses.')).toBeVisible();
 });
 
+test('mobile learning sections are all visible and easy to tap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/login`);
+  await page.getByLabel('Email', { exact: true }).fill('samira@example.invalid');
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+  await expect(page).toHaveURL(/\/dashboard(?:\?|$)/);
+
+  const sections = page.getByRole('navigation', { name: 'Learning sections' });
+  const items = sections.locator('button, a');
+  await expect(items).toHaveCount(6);
+  for (const item of await items.all()) {
+    await expect(item).toBeVisible();
+    const box = await item.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+  expect(await sections.evaluate((nav) => nav.scrollWidth <= nav.clientWidth)).toBeTruthy();
+
+  await sections.getByRole('button', { name: 'Archived' }).click();
+  await expect(sections.getByRole('button', { name: 'Archived' })).toHaveAttribute('aria-pressed', 'true');
+  await sections.getByRole('button', { name: 'My Lists' }).click();
+  await expect(sections.getByRole('button', { name: 'My Lists' })).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('course player shows real course facts and saves a rating and study plan', async ({ page }) => {
   await page.goto(`${base}/login`);
   await page.getByLabel('Email', { exact: true }).fill('samira@example.invalid');
