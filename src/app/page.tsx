@@ -146,7 +146,7 @@ export default async function HomePage() {
     <div className="min-h-screen flex flex-col bg-[#FFFDF9]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <Hero courses={courses} />
         <Stats courses={courses} />
         <Categories courses={courses} categories={categories} />

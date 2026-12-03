@@ -279,6 +279,7 @@ export default function AdminOverviewDashboard({ adminName, isSuperAdmin }: { ad
             </Link>
           </div>
 
+          <p className="mb-2 text-xs text-[#64748B] sm:hidden">Swipe sideways to see every report column →</p>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>

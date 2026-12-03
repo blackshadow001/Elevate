@@ -96,13 +96,14 @@ export default function InstructorCoursesPage() {
       {/* Tabs & Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-[#E5E7EB] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Status Tabs */}
-        <div className="flex items-center gap-2 text-xs font-bold overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex flex-wrap items-center gap-2 pb-1 text-xs font-bold sm:pb-0">
           {(["All", "Pending Approval", "Approved", "Published", "Rejected", "Draft", "Unpublished", "Archived"] as const).map((tab) => (
             <button
               key={tab}
               type="button"
+              aria-pressed={activeTab === tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer ${
+              className={`min-h-11 rounded-xl px-3.5 py-2 transition-all cursor-pointer ${
                 activeTab === tab
                   ? "bg-[#172033] text-white"
                   : "text-[#64748B] hover:text-[#172033] hover:bg-[#F7F8FA]"

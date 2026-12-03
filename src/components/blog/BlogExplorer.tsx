@@ -62,7 +62,7 @@ export function BlogExplorer({ posts }: BlogExplorerProps) {
           <div
             role="tablist"
             aria-label="Filter articles by topic"
-            className="flex items-center gap-1 overflow-x-auto py-1 no-scrollbar"
+            className="flex flex-wrap items-center gap-1 py-1"
           >
             {BLOG_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat;
@@ -73,7 +73,7 @@ export function BlogExplorer({ posts }: BlogExplorerProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`relative shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35] ${
+                  className={`relative min-h-11 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35] ${
                     isSelected
                       ? "bg-[#172033] text-white"
                       : "text-[#475569] hover:bg-slate-100 hover:text-[#172033]"

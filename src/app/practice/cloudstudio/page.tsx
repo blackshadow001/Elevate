@@ -341,15 +341,16 @@ export default function CloudStudioPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-sm overflow-hidden flex flex-col h-[700px]">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] px-4 py-2.5 bg-[#F8FAFC]">
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                 <span className="text-xs font-semibold text-[#64748B]">Runtime:</span>
-                <div className="flex rounded-lg bg-slate-200/70 p-0.5 text-xs font-semibold text-[#172033]">
+                <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/70 p-1 text-xs font-semibold text-[#172033] sm:flex sm:gap-0 sm:p-0.5">
                   {(["javascript", "python", "typescript", "html"] as const).map((lang) => (
                     <button
                       key={lang}
                       type="button"
+                      aria-pressed={language === lang}
                       onClick={() => handleLanguageChange(lang)}
-                      className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
+                      className={`min-h-11 rounded-md px-2 py-2 text-center transition-all cursor-pointer sm:min-h-0 sm:px-3 sm:py-1 ${
                         language === lang
                           ? "bg-white text-[#FF6B35] shadow-xs"
                           : "text-[#64748B] hover:text-[#172033]"

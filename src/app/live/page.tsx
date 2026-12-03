@@ -67,11 +67,12 @@ export default function LiveLearningLandingPage() {
             </div>
 
             {/* Filter Tabs (Requirement 3: [ Live Now ] [ Upcoming ] [ Bootcamps ] [ Events ]) */}
-            <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-2 scrollbar-none">
+            <div className="grid grid-cols-2 gap-2 pb-2 sm:flex sm:flex-wrap sm:gap-3">
               <button
                 type="button"
+                aria-pressed={activeTab === "all"}
                 onClick={() => setActiveTab("all")}
-                className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                className={`flex min-h-11 w-full items-center justify-center rounded-full px-2 py-2.5 text-center text-xs font-bold transition-all cursor-pointer sm:min-h-0 sm:w-auto sm:px-5 ${
                   activeTab === "all"
                     ? "bg-[#172033] text-white shadow-md"
                     : "bg-white text-[#64748B] hover:text-[#172033] border border-[#E5E7EB] hover:bg-slate-50"
@@ -82,8 +83,9 @@ export default function LiveLearningLandingPage() {
 
               <button
                 type="button"
+                aria-pressed={activeTab === "live"}
                 onClick={() => setActiveTab("live")}
-                className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-2 py-2.5 text-center text-xs font-bold transition-all cursor-pointer sm:min-h-0 sm:w-auto sm:px-5 ${
                   activeTab === "live"
                     ? "bg-red-600 text-white shadow-md shadow-red-600/20"
                     : "bg-white text-[#64748B] hover:text-[#172033] border border-[#E5E7EB] hover:bg-slate-50"
@@ -95,8 +97,9 @@ export default function LiveLearningLandingPage() {
 
               <button
                 type="button"
+                aria-pressed={activeTab === "upcoming"}
                 onClick={() => setActiveTab("upcoming")}
-                className={`flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                className={`flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full px-2 py-2.5 text-center text-xs font-bold transition-all cursor-pointer sm:min-h-0 sm:w-auto sm:px-5 ${
                   activeTab === "upcoming"
                     ? "bg-[#FF6B35] text-white shadow-md shadow-[#FF6B35]/20"
                     : "bg-white text-[#64748B] hover:text-[#172033] border border-[#E5E7EB] hover:bg-slate-50"
@@ -108,8 +111,9 @@ export default function LiveLearningLandingPage() {
 
               <button
                 type="button"
+                aria-pressed={activeTab === "bootcamps"}
                 onClick={() => setActiveTab("bootcamps")}
-                className={`flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                className={`flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full px-2 py-2.5 text-center text-xs font-bold transition-all cursor-pointer sm:min-h-0 sm:w-auto sm:px-5 ${
                   activeTab === "bootcamps"
                     ? "bg-[#FF6B35] text-white shadow-md shadow-[#FF6B35]/20"
                     : "bg-white text-[#64748B] hover:text-[#172033] border border-[#E5E7EB] hover:bg-slate-50"
@@ -121,8 +125,9 @@ export default function LiveLearningLandingPage() {
 
               <button
                 type="button"
+                aria-pressed={activeTab === "events"}
                 onClick={() => setActiveTab("events")}
-                className={`flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                className={`col-span-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full px-2 py-2.5 text-center text-xs font-bold transition-all cursor-pointer sm:min-h-0 sm:w-auto sm:px-5 ${
                   activeTab === "events"
                     ? "bg-[#FF6B35] text-white shadow-md shadow-[#FF6B35]/20"
                     : "bg-white text-[#64748B] hover:text-[#172033] border border-[#E5E7EB] hover:bg-slate-50"

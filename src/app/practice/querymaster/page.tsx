@@ -253,6 +253,7 @@ export default function QueryMasterPage() {
                     {SQL_SAMPLE_TABLES[activeSchemaTable].length} sample rows
                   </span>
                 </div>
+                <p className="border-b border-[#E2E8F0] px-3 py-1.5 text-[11px] text-[#64748B] sm:hidden">Swipe sideways to view all columns →</p>
                 <div className="overflow-x-auto max-h-56">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-50 text-[#64748B] border-b border-slate-200">

@@ -260,6 +260,7 @@ export default function AdminUsersPage() {
           <div className="py-16 text-center text-xs text-[#64748B]">No users found matching filter criteria.</div>
         ) : (
           <div className="overflow-x-auto">
+            <p className="px-4 pt-3 text-xs text-[#64748B] sm:hidden">Swipe sideways to see account details and actions →</p>
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E5E7EB] bg-[#F8FAFC] text-[#64748B]">

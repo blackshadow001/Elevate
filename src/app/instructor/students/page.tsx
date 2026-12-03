@@ -82,7 +82,23 @@ export default function InstructorStudentsPage() {
 
       {/* Student Table (Requirement 34) */}
       <div className="bg-white rounded-3xl border border-[#E5E7EB] shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="space-y-3 p-4 sm:hidden">
+          {filtered.map((s) => (
+            <article key={s.enrollmentId} className="rounded-2xl border border-[#E5E7EB] p-4 text-xs text-[#172033]">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0"><h2 className="font-bold">{s.student.name}</h2><p className="break-all text-[#64748B]">{s.student.email}</p></div>
+                <span className={`rounded-full px-2 py-1 font-semibold capitalize ${s.status === "completed" ? "bg-emerald-50 text-emerald-700" : s.status === "active" ? "bg-blue-50 text-blue-700" : "bg-red-50 text-red-700"}`}>{s.status}</span>
+              </div>
+              <p className="mt-3 font-semibold">{s.course.title}</p>
+              <div className="mt-3 flex items-center justify-between text-[#64748B]"><span>{s.progressPercent}% complete</span><span>Enrolled {new Date(s.enrolledAt).toLocaleDateString("en-IN")}</span></div>
+              <div role="progressbar" aria-label={`${s.student.name} course progress`} aria-valuenow={s.progressPercent} aria-valuemin={0} aria-valuemax={100} className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#FF6B35]" style={{ width: `${s.progressPercent}%` }} /></div>
+            </article>
+          ))}
+          {loading && <p className="p-4 text-center text-sm text-[#64748B]" role="status">Loading enrolled learners…</p>}
+          {!loading && !error && filtered.length === 0 && <p className="p-4 text-center text-sm text-[#64748B]">No enrolled learners match these filters. Publish and share a course to invite learners.</p>}
+          {error && <p className="p-4 text-center text-sm text-red-600" role="alert">{error} Refresh the page to retry.</p>}
+        </div>
+        <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="bg-[#F7F8FA] border-b border-[#E5E7EB] text-[#64748B] uppercase font-bold text-[11px]">

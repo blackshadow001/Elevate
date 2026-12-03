@@ -147,13 +147,14 @@ export default function InstructorLiveClassesListPage() {
       {loadError && <p className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600" role="alert">{loadError} Refresh to retry.</p>}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E5E7EB] text-xs font-bold">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E7EB] pb-2 text-xs font-bold">
         {(["All", "Live Now", "Upcoming", "Completed", "Cancelled"] as const).map((t) => (
           <button
             key={t}
             type="button"
+            aria-pressed={tab === t}
             onClick={() => setTab(t)}
-            className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
+            className={`min-h-11 rounded-xl px-4 py-2 transition-all cursor-pointer ${
               tab === t
                 ? "bg-[#172033] text-white shadow-xs"
                 : "bg-white text-[#64748B] hover:text-[#172033] border border-[#E5E7EB]"

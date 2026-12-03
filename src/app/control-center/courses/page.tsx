@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { LayoutGrid, List, RefreshCw, Search } from "lucide-react";
 import PageHeader from "@/components/admin/PageHeader";
@@ -32,6 +32,14 @@ interface CourseRow {
 const formatRupees = (minor: number | null | undefined) =>
   minor === null || minor === undefined ? "—" : `₹${(minor / 100).toLocaleString("en-IN")}`;
 
+const subscribeMobile = (onChange: () => void) => {
+  const media = window.matchMedia("(max-width: 639px)");
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+};
+const getMobile = () => window.matchMedia("(max-width: 639px)").matches;
+const getServerMobile = () => false;
+
 export default function AdminCoursesPage() {
   const [courses, setCourses] = useState<CourseRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,7 +49,9 @@ export default function AdminCoursesPage() {
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState("");
-  const [view, setView] = useState<"list" | "grid">("list");
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobile, getServerMobile);
+  const [selectedView, setSelectedView] = useState<"list" | "grid" | null>(null);
+  const view = selectedView ?? (isMobile ? "grid" : "list");
 
   const loadCourses = useCallback(async () => {
     try {
@@ -132,8 +142,8 @@ export default function AdminCoursesPage() {
         <span>{total} courses · page {page} of {Math.max(1, Math.ceil(total / 25))}</span>
         <div className="flex items-center gap-3">
           <div role="group" aria-label="Course view" className="inline-flex rounded-lg border border-[#E5E7EB] bg-white p-1">
-            <button type="button" onClick={() => setView("grid")} aria-label="Grid view" aria-pressed={view === "grid"} className={`inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6B35] ${view === "grid" ? "bg-[#172033] text-white" : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#172033]"}`}><LayoutGrid className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Grid</span></button>
-            <button type="button" onClick={() => setView("list")} aria-label="List view" aria-pressed={view === "list"} className={`inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6B35] ${view === "list" ? "bg-[#172033] text-white" : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#172033]"}`}><List className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">List</span></button>
+            <button type="button" onClick={() => setSelectedView("grid")} aria-label="Grid view" aria-pressed={view === "grid"} className={`inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6B35] ${view === "grid" ? "bg-[#172033] text-white" : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#172033]"}`}><LayoutGrid className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Grid</span></button>
+            <button type="button" onClick={() => setSelectedView("list")} aria-label="List view" aria-pressed={view === "list"} className={`inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6B35] ${view === "list" ? "bg-[#172033] text-white" : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#172033]"}`}><List className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">List</span></button>
           </div>
           <div className="flex gap-2"><button disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-lg border px-3 py-1.5 disabled:opacity-40">Previous</button><button disabled={page * 25 >= total} onClick={() => setPage(page + 1)} className="rounded-lg border px-3 py-1.5 disabled:opacity-40">Next</button></div>
         </div>
@@ -162,6 +172,7 @@ export default function AdminCoursesPage() {
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-xs">
+          <p className="px-4 pt-3 text-xs text-[#64748B] sm:hidden">Swipe sideways to view every course column and action →</p>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>

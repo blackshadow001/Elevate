@@ -89,7 +89,7 @@ export function OpenRolesExplorer() {
       <div
         role="tablist"
         aria-label="Filter open roles by team"
-        className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
+        className="flex flex-wrap items-center gap-2 pb-2"
       >
         {DEPARTMENTS.map((dept) => {
           const isSelected = selectedDept === dept;
@@ -100,7 +100,7 @@ export function OpenRolesExplorer() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelectedDept(dept)}
-              className={`relative shrink-0 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35] ${
+              className={`relative min-h-11 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35] ${
                 isSelected
                   ? "bg-[#172033] text-white"
                   : "border border-[#E5E7EB] bg-white text-[#475569] hover:border-[#FF6B35]/50 hover:text-[#172033]"

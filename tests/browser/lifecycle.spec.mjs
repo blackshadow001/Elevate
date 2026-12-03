@@ -124,6 +124,109 @@ test('mobile learning sections are all visible and easy to tap', async ({ page }
   await expect(sections.getByRole('button', { name: 'My Lists' })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('mobile lesson keeps the reading area full width and opens course content as a drawer', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto(`${base}/login`);
+  await page.getByLabel('Email', { exact: true }).fill('samira@example.invalid');
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+  await expect(page).toHaveURL(/\/dashboard(?:\?|$)/);
+  expect((await page.request.post(`${base}/api/courses/course-free-foundations/enroll`)).ok()).toBeTruthy();
+  await page.goto(`${base}/learn/web-foundations-free-starter/lesson-free-1`);
+  await expect(page.getByRole('button', { name: 'Show course content' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What the Web Is' }).first()).toBeVisible();
+  expect(await page.locator('main').evaluate((main) => main.getBoundingClientRect().width)).toBeGreaterThanOrEqual(319);
+
+  await page.getByRole('button', { name: 'Show course content' }).click();
+  const drawer = page.locator('aside');
+  await expect(drawer).toBeVisible();
+  const drawerBox = await drawer.boundingBox();
+  expect(drawerBox).not.toBeNull();
+  expect(drawerBox.x).toBeGreaterThanOrEqual(0);
+  expect(drawerBox.x + drawerBox.width).toBeLessThanOrEqual(320);
+  await drawer.getByRole('button', { name: 'Close course content' }).click();
+  await expect(drawer).not.toBeVisible();
+
+  await page.getByRole('button', { name: 'Show course content' }).click();
+  await drawer.getByRole('button', { name: /^Semantic HTML Essentials/ }).click();
+  await expect(page).toHaveURL(/\/lesson-free-2$/);
+  await expect(drawer).not.toBeVisible();
+});
+
+test('mobile practice, live, and article choices fit within the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  async function fitsScreen(control) {
+    const box = await control.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  }
+  await page.goto(`${base}/practice/codearena`);
+  await fitsScreen(page.getByRole('button', { name: 'Editorial', exact: true }));
+  await page.getByRole('button', { name: 'Editorial', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Editorial', exact: true })).toHaveAttribute('aria-pressed', 'true');
+
+  await page.goto(`${base}/practice/cloudstudio`);
+  await fitsScreen(page.getByRole('button', { name: 'HTML/CSS', exact: true }));
+  await page.getByRole('button', { name: 'HTML/CSS', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'HTML/CSS', exact: true })).toHaveAttribute('aria-pressed', 'true');
+
+  await page.goto(`${base}/live`);
+  const events = page.getByRole('button', { name: /^Events \(/ });
+  await fitsScreen(events);
+  await events.click();
+  await expect(events).toHaveAttribute('aria-pressed', 'true');
+
+  await page.goto(`${base}/blog`);
+  await fitsScreen(page.getByRole('tab', { name: 'Design' }));
+  await page.goto(`${base}/careers`);
+  await fitsScreen(page.getByRole('tab', { name: 'Learner Success' }));
+  await page.goto(`${base}/courses/web-foundations-free-starter`);
+  await fitsScreen(page.getByRole('tab', { name: /^Reviews/ }));
+});
+
+test('instructor mobile filters and students show complete choices and details', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/login`);
+  await page.getByLabel('Email', { exact: true }).fill('john@example.com');
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+  await expect(page).toHaveURL(/\/instructor(?:\?|$)/);
+
+  await page.goto(`${base}/instructor/courses`);
+  const archived = page.getByRole('button', { name: /^Archived \(/ });
+  const archivedBox = await archived.boundingBox();
+  expect(archivedBox.x + archivedBox.width).toBeLessThanOrEqual(390);
+  await archived.click();
+  await expect(archived).toHaveAttribute('aria-pressed', 'true');
+
+  await page.goto(`${base}/instructor/live-classes`);
+  const cancelled = page.getByRole('button', { name: 'Cancelled', exact: true });
+  const cancelledBox = await cancelled.boundingBox();
+  expect(cancelledBox.x + cancelledBox.width).toBeLessThanOrEqual(390);
+  await cancelled.click();
+  await expect(cancelled).toHaveAttribute('aria-pressed', 'true');
+
+  await page.goto(`${base}/instructor/students`);
+  await expect(page.getByText('Full Stack Web Development from Zero to Hero').first()).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: /course progress/ }).first()).toBeVisible();
+});
+
+test('admin catalog starts with usable mobile cards', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/control-center/login`);
+  await page.getByLabel('Admin email', { exact: true }).fill('admin@example.com');
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Open admin portal' }).click();
+  await expect(page).toHaveURL(/\/control-center(?:\?|$)/);
+
+  await page.goto(`${base}/control-center/courses`);
+  await expect(page.getByRole('button', { name: 'Grid view' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('link', { name: 'Details' }).first()).toBeVisible();
+  await page.goto(`${base}/control-center/users`);
+  await expect(page.getByText('Swipe sideways to see account details and actions')).toBeVisible();
+});
+
 test('course player shows real course facts and saves a rating and study plan', async ({ page }) => {
   await page.goto(`${base}/login`);
   await page.getByLabel('Email', { exact: true }).fill('samira@example.invalid');
@@ -547,8 +650,8 @@ test('mobile menu opens, navigates, closes and pages fit viewport', async ({ bro
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(await fits()).toBe(true);
   await page.getByRole('button', { name: 'Toggle menu' }).click();
-  await expect(page.getByRole('link', { name: 'Browse All Courses' })).toBeVisible();
-  await page.getByRole('link', { name: 'Browse All Courses' }).click();
+  await expect(page.getByRole('link', { name: 'Browse All Courses', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Browse All Courses', exact: true }).click();
   await expect(page).toHaveURL(/\/courses(?:\?|$)/);
   await expect(page.getByRole('button', { name: 'Toggle menu' })).toHaveAttribute('aria-expanded', 'false');
   expect(await fits()).toBe(true);

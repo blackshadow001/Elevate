@@ -334,7 +334,7 @@ export default function CodeArenaPage() {
           {/* Left Column (5 cols): Problem Description, Tabs & Constraints */}
           <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E5E7EB] shadow-xs flex flex-col overflow-hidden">
             {/* HackerRank Tab Bar */}
-            <div className="flex items-center border-b border-[#E5E7EB] bg-[#F8FAFC] px-3">
+            <div className="grid grid-cols-2 gap-1 border-b border-[#E5E7EB] bg-[#F8FAFC] p-2 sm:flex sm:items-center sm:gap-0 sm:px-3 sm:py-0">
               {[
                 { id: "problem", label: "Problem", icon: FileCode },
                 { id: "submissions", label: "Submissions", icon: History },
@@ -347,8 +347,9 @@ export default function CodeArenaPage() {
                   <button
                     key={tab.id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActiveLeftTab(tab.id as any)}
-                    className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all ${
+                    className={`flex min-h-11 items-center justify-center gap-2 rounded-lg border-b-2 px-2 py-2 text-xs font-bold transition-all sm:min-h-0 sm:rounded-none sm:px-4 sm:py-3 ${
                       isActive
                         ? "border-[#FF6B35] text-[#FF6B35] bg-white"
                         : "border-transparent text-slate-600 hover:text-slate-900"
@@ -676,9 +677,9 @@ export default function CodeArenaPage() {
             {/* Test Cases Console Drawer (HackerRank Style) */}
             {isConsoleOpen && (
               <div className="border-t border-[#E5E7EB] bg-white p-4 space-y-3 max-h-60 overflow-y-auto">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   {/* Testcase Tabs */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {currentPuzzle.testCases.map((tc, idx) => {
                       const res = evaluationOutcome?.results.find(r => r.testCaseId === tc.id);
                       return (
@@ -686,7 +687,7 @@ export default function CodeArenaPage() {
                           key={tc.id}
                           type="button"
                           onClick={() => setActiveTestCaseTab(idx)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                          className={`flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                             activeTestCaseTab === idx
                               ? "bg-slate-900 text-white"
                               : "bg-slate-100 text-slate-700 hover:bg-slate-200"

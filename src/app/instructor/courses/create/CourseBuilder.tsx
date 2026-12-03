@@ -705,13 +705,14 @@ export function CourseBuilder({ initialCourse }: { initialCourse?: InstructorCou
       <fieldset disabled={importingTemplate} className="min-w-0 space-y-8 disabled:opacity-60">
       {/* Step Progress Bar (Requirement 12) */}
       <div className="bg-white p-4 sm:p-5 rounded-3xl border border-[#E5E7EB] shadow-xs">
-        <div className="flex items-center justify-between overflow-x-auto pb-1">
+        <div className="grid grid-cols-2 gap-2 pb-1 sm:grid-cols-3 lg:flex lg:items-center lg:justify-between">
           {steps.map((st, i) => (
             <React.Fragment key={st.num}>
               <button
                 type="button"
+                aria-current={currentStep === st.num ? "step" : undefined}
                 onClick={() => setCurrentStep(st.num)}
-                className={`flex items-center gap-2.5 shrink-0 px-2.5 py-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex min-h-11 w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left transition-all cursor-pointer lg:w-auto lg:shrink-0 lg:gap-2.5 lg:px-2.5 ${
                   currentStep === st.num
                     ? "text-[#FF6B35] font-extrabold"
                     : currentStep > st.num
@@ -730,10 +731,10 @@ export function CourseBuilder({ initialCourse }: { initialCourse?: InstructorCou
                 >
                   {currentStep > st.num ? <Check className="w-4 h-4 stroke-[3]" /> : st.num}
                 </div>
-                <span className="text-xs whitespace-nowrap">{st.label}</span>
+                <span className="text-xs leading-tight">{st.label}</span>
               </button>
               {i < steps.length - 1 && (
-                <div className="hidden md:block flex-1 h-0.5 mx-2 bg-[#E5E7EB]" />
+                <div className="mx-2 hidden h-0.5 flex-1 bg-[#E5E7EB] lg:block" />
               )}
             </React.Fragment>
           ))}

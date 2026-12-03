@@ -50,15 +50,16 @@ export function PopularCourses({ courses }: PopularCoursesProps) {
 
         {/* Category Filter Tabs */}
         <Reveal direction="up" delay={0.1}>
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
+          <div className="mb-8 flex flex-wrap items-center gap-2 pb-4">
             {filterTabs.map((tab) => {
               const isActive = activeTab === tab;
               return (
                 <button
                   key={tab}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => setActiveTab(tab)}
-                  className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all duration-150 active:scale-95 ${
+                  className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-150 active:scale-95 ${
                     isActive
                       ? "bg-[#172033] text-white shadow-sm"
                       : "bg-[#F7F8FA] text-[#64748B] hover:text-[#172033] hover:bg-slate-200/60"

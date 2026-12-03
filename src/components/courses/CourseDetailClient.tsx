@@ -223,13 +223,13 @@ export function CourseDetailClient({ course, relatedCourses = [] }: CourseDetail
             </section>
             {course.sections.length > 0 && <section aria-labelledby="course-path-title"><div className="mb-5"><p className="text-xs font-bold uppercase tracking-[0.15em] text-[#E85D2A]">Step by step</p><h2 id="course-path-title" className="mt-2 text-2xl font-extrabold text-[#172033]">Inside the course</h2></div><div className="grid gap-4 sm:grid-cols-2">{course.sections.slice(0, 4).map((section, index) => <article key={section.id} className="rounded-2xl border border-[#E5E7EB] bg-white p-5"><span className="text-xs font-bold uppercase tracking-wide text-[#E85D2A]">Module {String(index + 1).padStart(2, "0")}</span><h3 className="mt-2 text-base font-bold text-[#172033]">{section.title}</h3><p className="mt-2 text-xs text-[#64748B]">{section.lessons.length} {section.lessons.length === 1 ? "lesson" : "lessons"}</p>{section.lessons[0] && <p className="mt-4 border-t border-[#E5E7EB] pt-3 text-xs leading-relaxed text-[#475569]">Starts with {section.lessons[0].title}</p>}</article>)}</div>{course.sections.length > 4 && <p className="mt-3 text-xs text-[#64748B]">Plus {course.sections.length - 4} more {course.sections.length - 4 === 1 ? "module" : "modules"} in the curriculum.</p>}</section>}
             {/* Animated Tab Bar */}
-            <div role="tablist" aria-label="Course details" className="flex items-center gap-6 overflow-x-auto border-b border-[#E5E7EB] text-sm font-bold text-[#64748B]">
+            <div role="tablist" aria-label="Course details" className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#E5E7EB] text-sm font-bold text-[#64748B]">
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "overview"}
                 onClick={() => setActiveTab("overview")}
-                className={`pb-3 transition-colors ${
+                className={`min-h-11 pb-3 transition-colors ${
                   activeTab === "overview"
                     ? "text-[#FF6B35] border-b-2 border-[#FF6B35]"
                     : "hover:text-[#172033]"
@@ -242,7 +242,7 @@ export function CourseDetailClient({ course, relatedCourses = [] }: CourseDetail
                 role="tab"
                 aria-selected={activeTab === "curriculum"}
                 onClick={() => setActiveTab("curriculum")}
-                className={`pb-3 transition-colors ${
+                className={`min-h-11 pb-3 transition-colors ${
                   activeTab === "curriculum"
                     ? "text-[#FF6B35] border-b-2 border-[#FF6B35]"
                     : "hover:text-[#172033]"
@@ -255,7 +255,7 @@ export function CourseDetailClient({ course, relatedCourses = [] }: CourseDetail
                 role="tab"
                 aria-selected={activeTab === "instructor"}
                 onClick={() => setActiveTab("instructor")}
-                className={`pb-3 transition-colors ${
+                className={`min-h-11 pb-3 transition-colors ${
                   activeTab === "instructor"
                     ? "text-[#FF6B35] border-b-2 border-[#FF6B35]"
                     : "hover:text-[#172033]"
@@ -264,7 +264,7 @@ export function CourseDetailClient({ course, relatedCourses = [] }: CourseDetail
                 Instructor
               </button>
               <button type="button" role="tab" aria-selected={activeTab === "reviews"} onClick={() => setActiveTab("reviews")}
-                className={`shrink-0 pb-3 transition-colors ${activeTab === "reviews" ? "border-b-2 border-[#FF6B35] text-[#FF6B35]" : "hover:text-[#172033]"}`}>
+                className={`min-h-11 pb-3 transition-colors ${activeTab === "reviews" ? "border-b-2 border-[#FF6B35] text-[#FF6B35]" : "hover:text-[#172033]"}`}>
                 Reviews ({course.ratingCount})
               </button>
             </div>

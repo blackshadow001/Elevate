@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { 
@@ -61,7 +61,14 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
 
   const [activeTab, setActiveTab] = useState<"overview" | "reviews" | "notes" | "resources" | "qa">("overview");
   const [reviewsRefreshKey, setReviewsRefreshKey] = useState(0);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const syncSidebar = () => setSidebarOpen(desktop.matches);
+    syncSidebar();
+    desktop.addEventListener("change", syncSidebar);
+    return () => desktop.removeEventListener("change", syncSidebar);
+  }, []);
   const [savedNotes, setSavedNotes] = useState("");
   const [notesByLesson, setNotesByLesson] = useState<Record<string, string[]>>({});
   const [questionText, setQuestionText] = useState("");
@@ -185,7 +192,7 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
               {progressOpen && <div className="absolute right-0 top-full mt-2 w-64 rounded-xl border border-[#E5E7EB] bg-white p-4 text-[#172033] shadow-xl"><p className="text-sm font-bold">{completedLessonIds.length} of {allFlatLessons.length} lessons complete</p><div className="mt-3 h-2 rounded-full bg-[#E5E7EB]"><div className="h-full rounded-full bg-[#FF6B35]" style={{ width: `${progressPercent}%` }} /></div><p className="mt-2 text-xs text-[#64748B]">{progressPercent}% of this course completed</p>{nextUnfinishedLesson && <button type="button" onClick={() => { setProgressOpen(false); router.push(`/learn/${course.slug}/${nextUnfinishedLesson.id}`); }} className="mt-4 text-xs font-bold text-[#E85D2A]">Continue: {nextUnfinishedLesson.title} →</button>}</div>}
             </div>
             <button type="button" onClick={() => void shareCourse()} className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 px-2.5 py-2 text-xs font-semibold hover:bg-white/10" aria-label="Share this course"><Share2 className="h-4 w-4" /><span className="hidden md:inline">Share</span></button>
-            <button type="button" onClick={() => setSidebarOpen(!sidebarOpen)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#26344D] px-2.5 py-2 text-xs font-semibold hover:bg-[#324566]" aria-label={sidebarOpen ? "Hide course content" : "Show course content"}>{sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}<span className="hidden xl:inline">{sidebarOpen ? "Hide content" : "Course content"}</span></button>
+            <button type="button" onClick={() => setSidebarOpen(!sidebarOpen)} aria-expanded={sidebarOpen} className="inline-flex items-center gap-1.5 rounded-lg bg-[#26344D] px-2.5 py-2 text-xs font-semibold hover:bg-[#324566]" aria-label={sidebarOpen ? "Hide course content" : "Show course content"}>{sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}<span className="hidden xl:inline">{sidebarOpen ? "Hide content" : "Course content"}</span></button>
           </div>
         </div>
       </header>
@@ -193,7 +200,7 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
       {/* Main Learning Workspace */}
       <div className="flex-1 flex overflow-hidden relative">
         {/* Left/Middle: Video & Content Tabs */}
-        <main className="flex-1 flex flex-col overflow-y-auto bg-white">
+        <main className="min-w-0 flex-1 flex flex-col overflow-y-auto bg-white">
           {/* Custom Video Player Box */}
           {isCourseFullyCompleted && isFinalLesson ? (
             <div className="w-full bg-[#172033] aspect-video sm:max-h-[520px] flex flex-col justify-center items-center relative p-8 text-center animate-in zoom-in-95 duration-200">
@@ -331,11 +338,11 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
 
           {/* Interactive Lesson Tabs */}
           <div className="p-4 sm:p-6 space-y-6 flex-1">
-            <div className="flex items-center gap-6 overflow-x-auto border-b border-[#E5E7EB] text-sm font-semibold text-[#64748B]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#E5E7EB] text-sm font-semibold text-[#64748B]">
               <button
                 type="button"
                 onClick={() => setActiveTab("overview")}
-                className={`pb-3 transition-colors ${
+                className={`min-h-11 pb-3 transition-colors ${
                   activeTab === "overview"
                     ? "text-[#FF6B35] border-b-2 border-[#FF6B35]"
                     : "hover:text-[#172033]"
@@ -343,11 +350,11 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
               >
                 Overview
               </button>
-              <button type="button" onClick={() => setActiveTab("reviews")} className={`shrink-0 pb-3 transition-colors ${activeTab === "reviews" ? "border-b-2 border-[#FF6B35] text-[#FF6B35]" : "hover:text-[#172033]"}`}>Reviews ({ratingSummary.count})</button>
+              <button type="button" onClick={() => setActiveTab("reviews")} className={`min-h-11 pb-3 transition-colors ${activeTab === "reviews" ? "border-b-2 border-[#FF6B35] text-[#FF6B35]" : "hover:text-[#172033]"}`}>Reviews ({ratingSummary.count})</button>
               <button
                 type="button"
                 onClick={() => setActiveTab("notes")}
-                className={`pb-3 transition-colors ${
+                className={`min-h-11 pb-3 transition-colors ${
                   activeTab === "notes"
                     ? "text-[#FF6B35] border-b-2 border-[#FF6B35]"
                     : "hover:text-[#172033]"
@@ -358,7 +365,7 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab("resources")}
-                className={`pb-3 transition-colors ${
+                className={`min-h-11 pb-3 transition-colors ${
                   activeTab === "resources"
                     ? "text-[#FF6B35] border-b-2 border-[#FF6B35]"
                     : "hover:text-[#172033]"
@@ -369,7 +376,7 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab("qa")}
-                className={`pb-3 transition-colors ${
+                className={`min-h-11 pb-3 transition-colors ${
                   activeTab === "qa"
                     ? "text-[#FF6B35] border-b-2 border-[#FF6B35]"
                     : "hover:text-[#172033]"
@@ -483,7 +490,9 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
 
         {/* Right: Lesson Curriculum Sidebar */}
         {sidebarOpen && (
-          <aside className="w-80 lg:w-96 border-l border-[#E5E7EB] bg-[#FFFDF9] flex flex-col h-full shrink-0 z-20">
+          <>
+          <button type="button" aria-label="Close course content" onClick={() => setSidebarOpen(false)} className="fixed inset-0 z-40 bg-slate-950/50 lg:hidden" />
+          <aside className="fixed inset-y-0 right-0 z-50 flex h-dvh w-[min(20rem,calc(100vw-3rem))] shrink-0 flex-col border-l border-[#E5E7EB] bg-[#FFFDF9] shadow-xl lg:static lg:z-20 lg:h-full lg:w-96 lg:shadow-none">
             <div className="p-4 border-b border-[#E5E7EB] bg-white flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm text-[#172033]">Course Content</h3>
@@ -491,6 +500,7 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
                   {completedLessonIds.length} / {allFlatLessons.length} completed
                 </p>
               </div>
+              <button type="button" onClick={() => setSidebarOpen(false)} aria-label="Close course content" className="rounded-lg p-2 text-[#172033] lg:hidden"><X className="h-5 w-5" /></button>
             </div>
 
             <div className="flex-1 overflow-y-auto divide-y divide-[#E5E7EB]">
@@ -531,6 +541,7 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
                           <button
                             type="button"
                             onClick={() => {
+                              if (window.matchMedia("(max-width: 1023px)").matches) setSidebarOpen(false);
                               router.push(`/learn/${course.slug}/${lesson.id}`);
                             }}
                             className="flex-1 min-w-0 text-left"
@@ -559,6 +570,7 @@ export function CoursePlayer({ course, initialLessonId }: CoursePlayerProps) {
               ))}
             </div>
           </aside>
+          </>
         )}
       </div>
       {ratingOpen && <div className="fixed inset-0 z-50 grid place-items-center bg-[#0F172A]/70 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setRatingOpen(false); }}>
