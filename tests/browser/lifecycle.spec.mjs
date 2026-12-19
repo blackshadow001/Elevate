@@ -823,6 +823,32 @@ test('homepage stats and roadmap steps use current catalog data', async ({ page 
   await expect(page.getByText('Courses in Demo')).toHaveCount(0);
 });
 
+test('home opens the dashboard for each signed-in role and remains public after logout', async ({ browser, page }) => {
+  await page.goto(base);
+  await expect(page.getByRole('heading', { name: /Elevate your skills/ })).toBeVisible();
+
+  for (const { email, destination, loginPath } of [
+    { email: 'samira@example.invalid', destination: '/dashboard', loginPath: '/api/auth/login' },
+    { email: 'john@example.com', destination: '/instructor', loginPath: '/api/auth/login' },
+    { email: 'admin@example.com', destination: '/control-center', loginPath: '/api/admin/auth/login' },
+  ]) {
+    const context = await browser.newContext();
+    const signedIn = await context.request.post(`${base}${loginPath}`, { data: { email, password } });
+    expect(signedIn.ok()).toBeTruthy();
+    const signedInPage = await context.newPage();
+    await signedInPage.goto(base);
+    await expect(signedInPage).toHaveURL(`${base}${destination}`);
+
+    if (destination === '/dashboard') {
+      expect((await context.request.post(`${base}/api/auth/logout`)).ok()).toBeTruthy();
+      await signedInPage.goto(base);
+      await expect(signedInPage).toHaveURL(base + '/');
+      await expect(signedInPage.getByRole('heading', { name: /Elevate your skills/ })).toBeVisible();
+    }
+    await context.close();
+  }
+});
+
 test('learner logout invalidates access without uncaught page errors', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
@@ -834,7 +860,9 @@ test('learner logout invalidates access without uncaught page errors', async ({ 
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
   await expect(page).toHaveURL(/\/dashboard(?:\?|$)/);
   await page.goto(`${base}/certificates`);
-  await page.getByRole('button', { name: /account menu/i }).click();
+  const accountMenu = page.getByRole('button', { name: /account menu/i });
+  if (await accountMenu.isVisible()) await accountMenu.click();
+  else await page.getByRole('button', { name: 'Toggle menu' }).click();
   await page.getByRole('button', { name: 'Sign Out' }).click();
   await expect(page).toHaveURL(/\/login(?:\?|$)/);
   const me = await page.request.get(`${base}/api/auth/me`);

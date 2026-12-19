@@ -10,7 +10,10 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { PartnerEcosystem } from "@/components/home/PartnerEcosystem";
 import { courseService } from "@/services/courseService";
 import { listCatalogCategories } from "@/server/catalogCategories";
+import { currentUser } from "@/server/auth";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 export const instant = false;
 
@@ -139,6 +142,12 @@ const structuredData = [
 ];
 
 export default async function HomePage() {
+  await connection();
+  const user = await currentUser();
+  if (user) {
+    redirect(user.role === "admin" ? "/control-center" : user.role === "instructor" ? "/instructor" : "/dashboard");
+  }
+
   const courses = await courseService.getAllCourses();
   const categories = listCatalogCategories();
 
